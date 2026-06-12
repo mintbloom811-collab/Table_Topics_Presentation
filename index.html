@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Who Can Lead? - STMC</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: #0f172a;
+        color: white;
+        overflow: hidden;
+    }
+
+    .slide {
+        display: none;
+        height: 100vh;
+        width: 100vw;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        padding: 40px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        animation: fadeSlide 0.6s ease;
+    }
+
+    .active {
+        display: flex;
+    }
+
+    @keyframes fadeSlide {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    h1 {
+        font-size: 56px;
+        margin-bottom: 20px;
+        background: linear-gradient(90deg, #60a5fa, #f472b6, #6ee7b7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+        font-size: 24px;
+        color: #94a3b8;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 32px;
+        max-width: 900px;
+        line-height: 1.4;
+    }
+
+    .category {
+        font-size: 16px;
+        color: #6ee7b7;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+
+    .progress {
+        position: fixed;
+        bottom: 20px;
+        right: 30px;
+        font-size: 14px;
+        color: #94a3b8;
+    }
+
+    .hint {
+        position: fixed;
+        bottom: 20px;
+        left: 30px;
+        font-size: 14px;
+        color: #94a3b8;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="slide active">
+    <h1>Who Can Lead?</h1>
+    <h2>Table Topics – Saigon Toastmasters Club</h2>
+    <p>Press &rarr; to begin</p>
+</div>
+
+<div class="slide">
+    <div class="category">&#128118; Children as Leaders</div>
+    <p>Have you ever learned an important life lesson from someone younger than you?</p>
+</div>
+
+<div class="slide">
+    <div class="category">&#128118; Children as Leaders</div>
+    <p>Has a child ever surprised you by acting wiser than expected?</p>
+</div>
+
+<div class="slide">
+    <div class="category">&#129309; Followers Leading Leaders</div>
+    <p>Tell us about a time when someone with less experience changed your perspective.</p>
+</div>
+
+<div class="slide">
+    <div class="category">&#129309; Followers Leading Leaders</div>
+    <p>Do you think a good leader must also be a good follower?</p>
+</div>
+
+<div class="slide">
+    <div class="category">&#10084;&#65039; Unexpected Leaders</div>
+    <p>Who is someone that never intended to lead you, but had a strong impact on your life?</p>
+</div>
+
+<div class="slide">
+    <div class="category">&#10084;&#65039; Unexpected Leaders</div>
+    <p>Tell us about a small moment that changed the way you think or act.</p>
+</div>
+
+<div class="slide">
+    <div class="category">&#128545; Difficult People</div>
+    <p>Tell us about a difficult person who taught you a valuable leadership lesson.</p>
+</div>
+
+<div class="slide">
+    <div class="category">&#127384; Leadership in Crisis</div>
+    <p>When things go wrong, what kind of leader do you become?</p>
+</div>
+
+<div class="slide">
+    <div class="category">&#127384; Leadership in Crisis</div>
+    <p>Tell us about a time you had to step up in a difficult situation.</p>
+</div>
+
+<div class="slide">
+    <div class="category">&#129502; Leading Yourself</div>
+    <p>What is the hardest part of leading yourself?</p>
+</div>
+
+<div class="slide">
+    <div class="category">&#129502; Leading Yourself</div>
+    <p>If leadership is influence, how are you influencing others right now?</p>
+</div>
+
+<div class="slide">
+    <h1>Who can lead?</h1>
+    <p>Maybe… you already are.</p>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="hint">&larr; &rarr; to navigate</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function showSlide(index) {
+    slides[current].classList.remove("active");
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add("active");
+    document.getElementById("progress").innerText = (current + 1) + " / " + slides.length;
+}
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") showSlide(current + 1);
+    if (e.key === "ArrowLeft") showSlide(current - 1);
+});
+
+document.addEventListener("click", () => {
+    showSlide(current + 1);
+});
+
+showSlide(0);
+</script>
+
+</body>
+</html>
